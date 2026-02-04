@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_pos_toppings_root"
+              name="Toppings"
+              parent="point_of_sale.menu_point_root"
+              sequence="30"/>
+
+    <!-- Topping Groups Menu -->
+    <menuitem id="menu_pos_topping_groups"
+              name="Topping Groups"
+              parent="menu_pos_toppings_root"
+              action="action_pos_topping_group"
+              sequence="10"/>
+
+    <!-- Toppings Menu -->
+    <menuitem id="menu_pos_toppings"
+              name="Toppings"
+              parent="menu_pos_toppings_root"
+              action="action_pos_topping"
+              sequence="20"/>
+</odoo>

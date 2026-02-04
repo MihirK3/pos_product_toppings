@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_pos_topping_group_tree" model="ir.ui.view">
+        <field name="name">pos.topping.group.tree</field>
+        <field name="model">pos.topping.group</field>
+        <field name="arch" type="xml">
+            <tree string="Topping Groups">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="topping_count"/>
+                <field name="product_count"/>
+                <field name="min_selection"/>
+                <field name="max_selection"/>
+                <field name="is_global" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_pos_topping_group_form" model="ir.ui.view">
+        <field name="name">pos.topping.group.form</field>
+        <field name="model">pos.topping.group</field>
+        <field name="arch" type="xml">
+            <form string="Topping Group">
+                <header>
+                    <button name="action_view_toppings" type="object" string="View Toppings" 
+                            class="oe_stat_button" icon="fa-list"
+                            invisible="topping_count == 0"/>
+                    <button name="action_view_products" type="object" string="View Products" 
+                            class="oe_stat_button" icon="fa-shopping-cart"
+                            invisible="product_count == 0"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_toppings" type="object" 
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="topping_count" widget="statinfo" string="Toppings"/>
+                        </button>
+                        <button name="action_view_products" type="object" 
+                                class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="product_count" widget="statinfo" string="Products"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" 
+                            invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="min_selection"/>
+                            <field name="max_selection"/>
+                            <field name="is_global"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Toppings" name="toppings">
+                            <field name="topping_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="product_id"/>
+                                    <field name="price" widget="monetary"/>
+                                    <field name="is_default" widget="boolean_toggle"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Products" name="products">
+                            <field name="product_tmpl_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="list_price" widget="monetary"/>
+                                    <field name="available_in_pos" widget="boolean_toggle"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_pos_topping_group_search" model="ir.ui.view">
+        <field name="name">pos.topping.group.search</field>
+        <field name="model">pos.topping.group</field>
+        <field name="arch" type="xml">
+            <search string="Search Topping Groups">
+                <field name="name"/>
+                <filter string="Global" name="global" domain="[('is_global', '=', True)]"/>
+                <filter string="Product-Specific" name="product_specific" domain="[('is_global', '=', False)]"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Global/Product" name="group_by_global" context="{'group_by': 'is_global'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pos_topping_group" model="ir.actions.act_window">
+        <field name="name">Topping Groups</field>
+        <field name="res_model">pos.topping.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Topping Group
+            </p>
+            <p>
+                Topping groups organize related toppings together (e.g., Cheese, Vegetables, Sauces).
+                You can set minimum and maximum selections for each group.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_product_toppings.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//t[@t-foreach='getOrderlines()']//div[@class='pos-receipt-left-align']" position="replace">
+            <div class="pos-receipt-left-align">
+                <t t-esc="getIndentedProductName(line)"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

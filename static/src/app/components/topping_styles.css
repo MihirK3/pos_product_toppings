@@ -1,0 +1,39 @@
+/* Topping Selection Popup Styles */
+.topping-selection-popup {
+    max-width: 600px;
+    width: 90%;
+}
+
+.topping-selection-popup .modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.topping-item {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topping-item:hover {
+    background-color: #f0f0f0 !important;
+}
+
+.topping-item.border-primary {
+    background-color: #e7f3ff !important;
+}
+
+.topping-line {
+    padding-left: 20px;
+    font-style: italic;
+    color: #666;
+}
+
+.topping-line .product-name {
+    font-size: 0.9em;
+}
+
+/* Receipt topping indentation */
+.pos-receipt .topping-line {
+    padding-left: 1em;
+    font-size: 0.9em;
+}
